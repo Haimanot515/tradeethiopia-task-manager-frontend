@@ -62,7 +62,6 @@ export default function Tasks() {
   return <>
     <h1>Tasks</h1>
     <Suspense fallback={null}><OpenNew onOpen={() => setEdit({})} /></Suspense>
-    <button onClick={() => setEdit({})}>New task</button>
     {edit && <form key={edit.id || 'new'} onSubmit={save} className="stack box">
       <input name="title" aria-label="Title" placeholder="Title" required maxLength={200} defaultValue={edit.title} />
       <textarea name="description" aria-label="Description" placeholder="Description" maxLength={2000} defaultValue={edit.description} />
