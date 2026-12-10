@@ -729,3 +729,6 @@
 /* Tasks and subtasks: no thick coloured left border */
 .shell article.box, .shell article.box.overdue { border-left: 1px solid var(--line); }
 .shell .sub-item, .shell .sub-item.done, .shell .sub-item.late, .shell .sub-draft { border-left: 1px solid var(--line); }
+
+/* Top bar date: no pill, same background as the bar, bold like the title */
+.shell .bar .bar-date, .shell[data-theme] .bar .bar-date { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0; color: var(--ink); font-weight: 700; font-size: 1rem; }
