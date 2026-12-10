@@ -720,3 +720,8 @@
 .shell[data-theme] .content:has(.act-top) .act-pager button, .shell[data-theme] .content:has(.act-top) .act-pager button.alt,
 .shell[data-theme] .content:has(.act-top) .act-menu button, .shell[data-theme] .content:has(.act-top) .act-menu button.alt { background: #fff !important; border: 1px solid var(--line) !important; color: var(--ink) !important; }
 .shell[data-theme] .content:has(.act-top) .act-pager button:hover:not(:disabled), .shell[data-theme] .content:has(.act-top) .act-menu button:hover:not(:disabled) { background: #f0f2f1 !important; }
+
+/* Recent activity: three-dot button in the top right corner, above the intro text */
+.shell .content:has(.act-top) { position: relative; }
+.shell .content:has(.act-top) > .act-top { position: absolute; top: .4rem; right: .6rem; margin: 0; z-index: 30; }
+.shell .content:has(.act-top) > .muted:first-of-type { margin-top: 2.8rem; }
