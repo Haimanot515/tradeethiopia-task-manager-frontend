@@ -683,3 +683,24 @@
   .shell .act-badges { justify-content: flex-start; }
   .shell .act-card.wide { grid-column: span 1; }
 }
+
+/* ---- Activity: three-dot filter menu, no thick coloured borders, no green backgrounds ---- */
+.shell .act-top { position: relative; display: flex; justify-content: flex-end; margin-bottom: .6rem; }
+.shell .act-kebab { position: relative; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; background: transparent; border: 0; border-radius: 50%; color: var(--muted); }
+.shell .act-kebab svg { fill: currentColor; }
+.shell .act-kebab:hover, .shell .act-kebab[aria-expanded='true'] { background: rgb(128 128 128 / .15); color: var(--ink); filter: none; }
+.shell .act-dot { position: absolute; top: 0; right: 0; min-width: 1.05rem; height: 1.05rem; padding: 0 .25rem; border-radius: 999px; background: var(--ink); color: var(--bg); font-style: normal; font-size: .68rem; font-weight: 700; line-height: 1.05rem; text-align: center; }
+.shell .act-menu { position: absolute; top: calc(100% + .3rem); right: 0; z-index: 30; width: min(26rem, 92vw); max-height: 75vh; overflow-y: auto; margin: 0; padding: .9rem; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 30px -10px rgb(0 0 0 / .35); }
+.shell .act-menu .act-grid { grid-template-columns: 1fr 1fr; }
+.shell .act-menu .act-grid label:first-child { grid-column: 1 / -1; }
+.shell .act-menu .act-bar { flex-direction: column; align-items: stretch; }
+.shell .act-menu .act-bar-actions { justify-content: flex-end; }
+@media (max-width: 36rem) { .shell .act-menu .act-grid { grid-template-columns: 1fr; } }
+
+/* each row: plain thin border only (no thick coloured left edge) */
+.shell .act-item, .shell .act-item.sev-warning, .shell .act-item.sev-critical, .shell .act-item.fail { border: 1px solid var(--line); border-left: 1px solid var(--line); }
+.shell .act-item.fail .act-what b { color: var(--red); }
+
+/* neutral buttons: no green background */
+.shell .act-menu button, .shell .act-pager button { background: transparent; border: 1px solid var(--line); color: var(--ink); }
+.shell .act-menu button:hover:not(:disabled), .shell .act-pager button:hover:not(:disabled) { background: rgb(128 128 128 / .14); filter: none; }
