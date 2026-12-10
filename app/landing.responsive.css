@@ -134,3 +134,6 @@
   .landing .wrap { max-width: 80rem; }
   .landing .hero .wrap { gap: 5rem; }
 }
+
+/* ---- Header: logo sits closer to the left edge ---- */
+.landing .top .wrap { max-width: none; padding-inline: clamp(.9rem, 2.2vw, 1.75rem); }

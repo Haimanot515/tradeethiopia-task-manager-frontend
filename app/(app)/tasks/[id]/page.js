@@ -14,7 +14,21 @@ export default function TaskDetail() {
     <p>{t.description || 'No description.'}</p>
     <p>Due {show(t.deadline)} {t.isOverdue && <b className="error">Overdue</b>}</p>
     <p>Priority: {t.priority}. Status: {t.status.replace('_', ' ')}.</p>
-    <ul>{t.subtasks.map((s) => <li key={s.id}>{s.title} {s.completed && '(done)'} {s.deadline && `· due ${show(s.deadline)}`} {s.isOverdue && <b className="error">Overdue</b>}</li>)}</ul>
+    <section className="sub" aria-label="Subtasks">
+      <header className="sub-head"><h4>Subtasks</h4><span className="sub-count">{t.subtasks.filter((s) => s.completed).length}/{t.subtasks.length} done</span></header>
+      {!t.subtasks.length ? <p className="sub-empty">This task has no subtasks.</p> : <ul className="sub-list">
+        {t.subtasks.map((s) => <li key={s.id} className={`sub-item${s.completed ? ' done' : ''}${s.isOverdue ? ' late' : ''}`}>
+          <div className="sub-main">
+            <span className="sub-check"><span>{s.title}</span></span>
+            <div className="sub-meta">
+              {s.deadline && <span className="tag">Due {show(s.deadline)}</span>}
+              {s.completed && <span className="tag">Done</span>}
+              {s.isOverdue && <span className="tag late-tag">Overdue</span>}
+            </div>
+          </div>
+        </li>)}
+      </ul>}
+    </section>
     <small>Created {show(t.createdAt)}. Updated {show(t.updatedAt)}.</small>
     <p><Link href="/tasks">Back to tasks</Link></p>
   </div>;

@@ -608,3 +608,34 @@
 .shell .content .dash .alert-d, .shell .content .dash .d-btn { border-radius: 8px; }
 .shell .content .dash .d-ico { border-radius: 8px; }
 
+
+/* ---- Subtasks section (task cards and the new-task form) ---- */
+.shell .sub { margin: 1rem 0; padding: .9rem 1rem 1rem; border: 1px solid var(--line); border-radius: 14px; }
+.shell .sub-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .6rem; }
+.shell .sub-head h4 { margin: 0; font-size: 1.05rem; }
+.shell .sub-count { font-size: .8rem; font-weight: 700; color: var(--brand); background: var(--sun); padding: .15rem .65rem; border-radius: 999px; }
+.shell .sub-bar { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; margin-bottom: .8rem; }
+.shell .sub-bar i { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width .3s; }
+.shell .sub-empty { margin: .2rem 0 .8rem; color: var(--muted); font-size: .9rem; }
+.shell .sub-list { list-style: none; margin: 0 0 .9rem; padding: 0; display: grid; gap: .5rem; }
+.shell .sub-item { display: grid; grid-template-columns: 1fr auto; gap: .4rem .8rem; align-items: center; padding: .6rem .75rem; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; background: var(--bg); }
+.shell .sub-item.done { border-left-color: var(--line); }
+.shell .sub-item.done .sub-check span { text-decoration: line-through; color: var(--muted); }
+.shell .sub-item.late { border-left-color: var(--red); }
+.shell .sub-main { display: grid; gap: .35rem; min-width: 0; }
+.shell .sub .sub-check { display: flex; align-items: center; gap: .6rem; font-weight: 600; cursor: pointer; }
+.shell .sub-meta { display: flex; flex-wrap: wrap; gap: .35rem; }
+.shell .sub-meta .late-tag { color: var(--red); }
+.shell .sub-actions { display: flex; gap: .4rem; }
+.shell .sub-actions button { padding: .35rem .75rem; font-size: .85rem; }
+.shell .sub-edit { grid-column: 1 / -1; display: grid; gap: .6rem; }
+.shell .sub-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; align-items: end; }
+.shell .sub-add { display: grid; gap: .6rem; padding-top: .8rem; border-top: 1px dashed var(--line); }
+.shell .sub-add h5 { margin: 0; font-size: .95rem; color: var(--muted); }
+.shell .sub-add > button { justify-self: start; }
+@media (max-width: 36rem) {
+  .shell .sub-item { grid-template-columns: 1fr; }
+  .shell .sub-actions { justify-content: flex-end; }
+}
+.shell .sub-draft { display: grid; gap: .6rem; padding: .7rem; margin-bottom: .6rem; border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; background: var(--bg); }
+.shell .sub-draft > button { justify-self: end; padding: .35rem .75rem; font-size: .85rem; }

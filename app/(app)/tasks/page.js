@@ -3,7 +3,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api } from '../../../lib/api';
 import { fromInput, show, today, toInput } from '../../../lib/time';
-import Subtasks, { EMPTY_SUBTASK, SubtaskFields, toSubtask } from './Subtasks';
+import Subtasks, { EMPTY_SUBTASK, SubtaskFields, SubtaskHeading, toSubtask } from './Subtasks';
 
 const PRIORITY = ['low', 'medium', 'high'], STATUS = ['pending', 'in_progress', 'completed'];
 const ERRORS = {
@@ -72,13 +72,15 @@ export default function Tasks() {
       <label>Repeat <select name="recurrence" defaultValue={edit.recurrence || 'none'}>{opts(['none', 'daily', 'weekly'])}</select></label>
       <label>Remind me (hours before, default 24) <input name="reminderHoursBefore" type="number" min="1" max="168" defaultValue={edit.reminderHoursBefore ?? ''} /></label>
       {categorySelect({ name: 'categoryId', 'aria-label': 'Category', defaultValue: edit.categoryId || '' }, 'No category')}
-      {!edit.id && <>
-        {drafts.map((d, i) => <div key={i} className="row">
-          <SubtaskFields value={d} maxDeadline={due} onChange={(v) => setDrafts(drafts.map((x, j) => j === i ? v : x))} />
-          <button type="button" className="alt" onClick={() => setDrafts(drafts.filter((_, j) => j !== i))}>Remove</button>
+      {!edit.id && <section className="sub" aria-label="Subtasks">
+        <SubtaskHeading total={drafts.length} hint={`${drafts.length} added`} />
+        {!drafts.length && <p className="sub-empty">Optional. Break this task into small steps.</p>}
+        {drafts.map((d, i) => <div key={i} className="sub-draft">
+          <div className="sub-fields"><SubtaskFields value={d} maxDeadline={due} onChange={(v) => setDrafts(drafts.map((x, j) => j === i ? v : x))} /></div>
+          <button type="button" className="danger" onClick={() => setDrafts(drafts.filter((_, j) => j !== i))}>Remove</button>
         </div>)}
         <button type="button" className="alt" disabled={drafts.length >= 50} onClick={() => setDrafts([...drafts, EMPTY_SUBTASK])}>+ Add subtask</button>
-      </>}
+      </section>}
       <div className="row"><button disabled={busy}>Save task</button><button type="button" className="alt" onClick={() => setEdit(null)}>Cancel</button></div>
     </form>}
 
@@ -104,7 +106,6 @@ export default function Tasks() {
           <span className={`tag ${t.priority}`}>{t.priority} priority</span>
           <span className="tag">{t.status.replace('_', ' ')}</span>
           <span className="tag">{cats.find((c) => c.id === t.categoryId)?.name || 'No category'}</span>
-          <span className="tag">Subtasks {t.subtaskProgress.completed}/{t.subtaskProgress.total}</span>
         </div>
         <Subtasks task={t} busy={busy} act={act} />
         <div className="row">

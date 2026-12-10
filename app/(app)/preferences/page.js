@@ -8,7 +8,14 @@ export default function Preferences() {
   const profile = useApi('/profile');
   const [msg, setMsg] = useState('');
   const [theme, setTheme] = useState('light');
+  const [typed, setTyped] = useState(null);
+  const [saved, setSaved] = useState(null);
   const p = profile.data;
+
+  // The saved value is the baseline; the button is only active when the switch differs from it
+  const baseline = saved ?? (p ? p.emailNotifications !== false : true);
+  const emails = typed ?? baseline;
+  const changed = emails !== baseline;
 
   useEffect(() => setTheme(localStorage.getItem('theme') || 'light'), []);
   const pick = (t) => {
@@ -19,9 +26,13 @@ export default function Preferences() {
 
   async function save(e) {
     e.preventDefault();
+    if (!changed) return;
     setMsg('');
-    const on = e.currentTarget.elements.emails.checked;
-    if (await profile.act('/profile', 'PATCH', { name: p.name, emailNotifications: on })) setMsg('Preferences saved.');
+    if (await profile.act('/profile', 'PATCH', { name: p.name, emailNotifications: emails })) {
+      setSaved(emails);
+      setTyped(null);
+      setMsg('Preferences saved.');
+    }
   }
 
   return <>
@@ -30,7 +41,7 @@ export default function Preferences() {
 
     <div className="box stack pref">
       <h3>Theme</h3>
-      <p className="muted" style={{ margin: 0 }}>Choose how the app looks. It is saved on this device.</p>
+      <p className="muted" style={{ margin: 0 }}>Choose how the app looks. It is saved on this device as soon as you pick one.</p>
       <div className="themes" role="radiogroup" aria-label="Theme">
         {THEMES.map(([k, label, ico]) => (
           <button key={k} type="button" role="radio" aria-checked={theme === k} className={`theme t-${k}${theme === k ? ' on' : ''}`} onClick={() => pick(k)}>
@@ -44,11 +55,12 @@ export default function Preferences() {
     {p && <form onSubmit={save} className="box stack pref">
       <h3>Notifications</h3>
       <label className="switch">
-        <input name="emails" type="checkbox" defaultChecked={p.emailNotifications} />
+        <input name="emails" type="checkbox" checked={emails} onChange={(e) => { setTyped(e.target.checked); setMsg(''); }} />
         <i />
         <span>Email me deadline reminders<small>We send an email before a task is due.</small></span>
       </label>
-      <button>Save preferences</button>
+      <button disabled={!changed}>Save preferences</button>
+      {!changed && !msg && <small className="muted">Change a setting to enable saving.</small>}
       {msg && <p role="status" className="ok-msg">{msg}</p>}
     </form>}
   </>;
