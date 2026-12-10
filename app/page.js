@@ -162,7 +162,7 @@ export default function Home() {
     <div className="landing">
       <header className={`top${scrolled || menu ? ' scrolled' : ''}${menu ? ' menu-open' : ''}`}>
         <div className="wrap">
-          <a href="#top" className="logo"><i>✓</i> TradeEthiopia</a>
+          <a href="#top" className="logo"><i>✓</i><span className="logo-text">TradeEthiopia<small>Task Manager</small></span></a>
           <div id="site-menu" className={`links${menu ? ' open' : ''}`} onClick={() => setMenu(false)}>
             <a href="#how">How to use</a>
             <a href="#features">Features</a>

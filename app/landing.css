@@ -285,3 +285,7 @@ html:has(.landing) { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
 @media (max-width: 62rem) { .landing .art { max-width: 32rem; } .landing .art-float.f1 { left: 0; } .landing .art-float.f2 { right: 0; } }
 @media (max-width: 46rem) { .landing .signup { flex-direction: column; } .landing .kb { grid-template-columns: 1fr; padding: .9rem; } .landing .art-board { transform: none; } }
+
+/* Logo: small tagline under the name */
+.landing .logo-text { display: grid; line-height: 1.1; }
+.landing .logo-text small { font-family: 'Figtree', system-ui, sans-serif; font-size: .68rem; font-weight: 500; letter-spacing: .06em; opacity: .75; }
