@@ -725,3 +725,7 @@
 .shell .content:has(.act-top) { position: relative; }
 .shell .content:has(.act-top) > .act-top { position: absolute; top: .4rem; right: .6rem; margin: 0; z-index: 30; }
 .shell .content:has(.act-top) > .muted:first-of-type { margin-top: 2.8rem; }
+
+/* Tasks and subtasks: no thick coloured left border */
+.shell article.box, .shell article.box.overdue { border-left: 1px solid var(--line); }
+.shell .sub-item, .shell .sub-item.done, .shell .sub-item.late, .shell .sub-draft { border-left: 1px solid var(--line); }
