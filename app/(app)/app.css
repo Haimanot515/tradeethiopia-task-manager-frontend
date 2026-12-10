@@ -711,3 +711,12 @@
 .shell .act-pager button.alt, .shell .act-menu button.alt { background: transparent !important; border: 1px solid var(--line) !important; color: var(--ink) !important; }
 .shell[data-theme] .act-pager button:hover:not(:disabled), .shell[data-theme] .act-menu button:hover:not(:disabled) { background: rgb(128 128 128 / .14) !important; filter: none; }
 .shell[data-theme] .act-pager button:disabled { opacity: .45; }
+
+/* Recent activity: white page background and white pager/menu buttons in every theme */
+.shell[data-theme] .content:has(.act-top), .shell .content:has(.act-top) { --bg: #fff; --ink: #1d2a24; --muted: #667069; --line: #dfe5e1; --sun: #f3f5f4; background: #fff !important; color: var(--ink); }
+.shell[data-theme] .content:has(.act-top) :is(.act-card, .act-item, .act-menu, .act-empty) { background: #fff !important; border-color: var(--line); color: var(--ink); }
+.shell[data-theme] .content:has(.act-top) :is(input, select) { background: #fff; color: var(--ink); border-color: var(--line); }
+.shell[data-theme] .content:has(.act-top) .act-pager, .shell .content:has(.act-top) .act-pager { background: #fff !important; }
+.shell[data-theme] .content:has(.act-top) .act-pager button, .shell[data-theme] .content:has(.act-top) .act-pager button.alt,
+.shell[data-theme] .content:has(.act-top) .act-menu button, .shell[data-theme] .content:has(.act-top) .act-menu button.alt { background: #fff !important; border: 1px solid var(--line) !important; color: var(--ink) !important; }
+.shell[data-theme] .content:has(.act-top) .act-pager button:hover:not(:disabled), .shell[data-theme] .content:has(.act-top) .act-menu button:hover:not(:disabled) { background: #f0f2f1 !important; }
