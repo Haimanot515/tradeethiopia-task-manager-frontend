@@ -68,17 +68,17 @@ export default function Dashboard() {
   const pct = Math.max(0, Math.min(100, Number(d.completionPercentage) || 0));
   const C = 2 * Math.PI * 54;
   const cards = [
-    ['Total tasks', d.total, '📋', 'c-all'],
-    ['Pending', d.pending, '⏳', 'c-pend'],
-    ['In progress', d.inProgress, '🚀', 'c-prog'],
-    ['Completed', d.completed, '✅', 'c-done'],
+    ['Total tasks', d.total, 'c-all'],
+    ['Pending', d.pending, 'c-pend'],
+    ['In progress', d.inProgress, 'c-prog'],
+    ['Completed', d.completed, 'c-done'],
   ];
   const total = d.total || 1;
   const bars = [['Pending', d.pending, 'c-pend'], ['In progress', d.inProgress, 'c-prog'], ['Completed', d.completed, 'c-done'], ['Overdue', d.overdue, 'c-over']];
 
   return (
     <div className="dash">
-      {d.overdue > 0 && <Link href="/tasks" className="alert-d"><span>⚠️</span><b>{d.overdue} overdue</b> View and fix them →</Link>}
+      {d.overdue > 0 && <Link href="/tasks" className="alert-d"><b>{d.overdue} overdue</b> View and fix them →</Link>}
 
       <div className="hero-d">
         <div>
@@ -100,9 +100,8 @@ export default function Dashboard() {
       </div>
 
       <div className="d-stats">
-        {cards.map(([k, v, ico, cls], i) => (
+        {cards.map(([k, v, cls], i) => (
           <div key={k} className={`d-card ${cls}`} style={{ '--i': i }}>
-            <span className="d-ico">{ico}</span>
             <b><Count to={v} /></b>
             <small>{k}</small>
           </div>

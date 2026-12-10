@@ -57,7 +57,7 @@ export default function Auth() {
 
   return (
     <main className="auth">
-      <h1><small style={{ color: "#fff", display: "block", fontSize: "1rem" }}>TradeETHIOPIA TASK MANAGER</small>{TITLES[mode]}</h1>
+      <h1><small style={{ color: "#fff", display: "block", fontSize: "1rem" }}>TradeEthiopia TASK MANAGER</small>{TITLES[mode]}</h1>
       <form key={mode + !!otp} onSubmit={submit} className="stack box">
         {!otp ? <>
           {mode === 'register' && <input name="name" placeholder="Name" required maxLength={80} />}

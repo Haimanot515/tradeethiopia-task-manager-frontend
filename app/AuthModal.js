@@ -73,7 +73,7 @@ export default function AuthModal({ initialMode = 'login', initialEmail = '', on
 
         <div className="modal-head">
           <span className="modal-logo">✓</span>
-          <small>TradeETHIOPIA TASK MANAGER</small>
+          <small>TradeEthiopia TASK MANAGER</small>
           <h2>{otp ? 'Enter your code' : TITLES[mode]}</h2>
           <p>{otp ? 'We sent a 6-digit code to your email.' : SUBS[mode]}</p>
         </div>

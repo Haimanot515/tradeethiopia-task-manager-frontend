@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { hasSession } from '../lib/api';
 import AuthModal from './AuthModal';
 import './landing.css';
+import './landing.responsive.css';
 
 const WORDS = ['plan your day', 'track progress', 'meet deadlines', 'stay organised'];
 
@@ -125,6 +126,17 @@ export default function Home() {
     return () => io.disconnect();
   }, []);
 
+  // Mobile menu: Esc closes it, and it closes by itself when the screen grows to desktop size
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e) => e.key === 'Escape' && setMenu(false);
+    const mq = window.matchMedia('(max-width: 52rem)');
+    const onChange = (e) => !e.matches && setMenu(false);
+    window.addEventListener('keydown', onKey);
+    mq.addEventListener('change', onChange);
+    return () => { window.removeEventListener('keydown', onKey); mq.removeEventListener('change', onChange); };
+  }, [menu]);
+
   const open = (m) => { setMenu(false); setAuth(m); };
   const drop = (to) => {
     setOver('');
@@ -148,14 +160,26 @@ export default function Home() {
 
   return (
     <div className="landing">
-      <header className={`top${scrolled ? ' scrolled' : ''}`}>
+      <header className={`top${scrolled || menu ? ' scrolled' : ''}${menu ? ' menu-open' : ''}`}>
         <div className="wrap">
-          <a href="#top" className="logo"><i>✓</i> TradeETHIOPIA</a>
-          <div className={`links${menu ? ' open' : ''}`} onClick={() => setMenu(false)}>
+          <a href="#top" className="logo"><i>✓</i> TradeEthiopia</a>
+          <div id="site-menu" className={`links${menu ? ' open' : ''}`} onClick={() => setMenu(false)}>
             <a href="#how">How to use</a>
             <a href="#features">Features</a>
             <a href="#faq">FAQ</a>
+            {/* Phones and small tablets: Login and Register live inside the dropdown */}
+            <div className="menu-actions">
+              {signedIn ? (
+                <Link href="/dashboard" className="btn btn-primary">Open dashboard</Link>
+              ) : (
+                <>
+                  <button className="btn btn-ghost" onClick={() => open('login')}>Login</button>
+                  <button className="btn btn-primary" onClick={() => open('register')}>Register</button>
+                </>
+              )}
+            </div>
           </div>
+          {/* Desktop only: hidden on small screens (they use the dropdown above) */}
           <div className="actions">
             {signedIn ? (
               <Link href="/dashboard" className="btn btn-primary">Open dashboard</Link>
@@ -165,10 +189,13 @@ export default function Home() {
                 <button className="btn btn-primary" onClick={() => open('register')}>Register</button>
               </>
             )}
-            <button className="burger" aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? '✕' : '☰'}</button>
+            <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(!menu)}>
+              <span className="burger-ico" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </header>
+      {menu && <div className="menu-scrim" onClick={() => setMenu(false)} aria-hidden="true" />}
 
       {/* HERO */}
       <div className="hero" id="top">
@@ -179,10 +206,7 @@ export default function Home() {
             {signedIn ? (
               <div className="cta rv" style={{ '--d': '.2s' }}><Link href="/dashboard" className="btn btn-primary btn-lg">Open dashboard →</Link></div>
             ) : (
-              <form className="signup rv" style={{ '--d': '.2s' }} onSubmit={(e) => { e.preventDefault(); open('register'); }}>
-                <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
-                <button className="btn btn-primary">Sign up, it's free</button>
-              </form>
+              null
             )}
             <p className="fine rv" style={{ '--d': '.3s' }}>No credit card needed. Verify your email with a 6-digit code.</p>
           </div>
@@ -318,7 +342,7 @@ export default function Home() {
 
       <footer>
         <div className="wrap">
-          <span>© {new Date().getFullYear()} TradeETHIOPIA Task Manager</span>
+          <span>© {new Date().getFullYear()} TradeEthiopia Task Manager</span>
           <span><a href="#how">How to use</a><a href="#features">Features</a><a href="#faq">FAQ</a></span>
         </div>
       </footer>

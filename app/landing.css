@@ -147,11 +147,6 @@ html:has(.landing) { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
   .landing .strip article:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 46rem) {
-  .landing .burger { display: block; }
-  .landing .links { position: absolute; inset: 100% 0 auto 0; flex-direction: column; gap: 0; background: rgb(8 41 31 / .97); padding: .5rem 1.25rem 1rem; display: none; }
-  .landing .links.open { display: flex; }
-  .landing .links a { padding: .85rem 0; border-bottom: 1px solid rgb(255 255 255 / .08); }
-  .landing .actions .btn-ghost { display: none; }
   .landing .grid, .landing .steps { grid-template-columns: 1fr; }
   .landing section { padding: 4.2rem 0; }
   .landing .hero { padding: 7.5rem 0 6rem; }

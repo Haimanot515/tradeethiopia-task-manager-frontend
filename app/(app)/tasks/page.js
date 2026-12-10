@@ -3,8 +3,14 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { api } from '../../../lib/api';
 import { fromInput, show, today, toInput } from '../../../lib/time';
+import Subtasks, { EMPTY_SUBTASK, SubtaskFields, toSubtask } from './Subtasks';
 
 const PRIORITY = ['low', 'medium', 'high'], STATUS = ['pending', 'in_progress', 'completed'];
+const ERRORS = {
+  subtask_deadline_after_task_deadline: 'A subtask cannot be due after its task.',
+  task_deadline_before_subtask_deadline: 'The task cannot be due before one of its subtasks.',
+  subtask_reminder_requires_deadline: 'Set a due date before adding a reminder.',
+};
 const opts = (list) => list.map((v) => <option key={v} value={v}>{v.replace('_', ' ')}</option>);
 
 // Opens the new-task form when the page is opened with ?new=...
@@ -18,6 +24,9 @@ export default function Tasks() {
   const [q, setQ] = useState({ view: 'all', date: today(), year: today().slice(0, 4), search: '', status: '', priority: '', categoryId: '', sortBy: 'deadline', order: 'asc', page: 1 });
   const [data, setData] = useState(null), [cats, setCats] = useState([]);
   const [edit, setEdit] = useState(null), [error, setError] = useState(''), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false);
+
+  const [drafts, setDrafts] = useState([]), [due, setDue] = useState('');
+  useEffect(() => { setDrafts([]); setDue(edit?.deadline ? toInput(edit.deadline) : ''); }, [edit]);
 
   const load = useCallback(async () => {
     const { view, date, year, ...rest } = q;
@@ -36,7 +45,7 @@ export default function Tasks() {
   async function act(path, method, body, done) {
     setBusy(true); setError(''); setMsg('');
     try { await api(path, method, body); setMsg(done); await load(); return true; }
-    catch (e) { setError(e.message); return false; }
+    catch (e) { setError(ERRORS[e.data?.message] || e.message); return false; }
     finally { setBusy(false); }
   }
 
@@ -44,6 +53,7 @@ export default function Tasks() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget));
     const body = { ...f, deadline: fromInput(f.deadline), categoryId: f.categoryId || null, reminderHoursBefore: f.reminderHoursBefore ? Number(f.reminderHoursBefore) : null };
+    if (!edit.id && drafts.length) body.subtasks = drafts.map(toSubtask);
     if (await act(edit.id ? `/tasks/${edit.id}` : '/tasks', edit.id ? 'PATCH' : 'POST', body, 'Task saved.')) setEdit(null);
   }
 
@@ -56,12 +66,19 @@ export default function Tasks() {
     {edit && <form key={edit.id || 'new'} onSubmit={save} className="stack box">
       <input name="title" aria-label="Title" placeholder="Title" required maxLength={200} defaultValue={edit.title} />
       <textarea name="description" aria-label="Description" placeholder="Description" maxLength={2000} defaultValue={edit.description} />
-      <label>Deadline (Addis Ababa) <input name="deadline" type="datetime-local" required defaultValue={edit.deadline && toInput(edit.deadline)} /></label>
+      <label>Deadline (Addis Ababa) <input name="deadline" type="datetime-local" required defaultValue={edit.deadline && toInput(edit.deadline)} onChange={(e) => setDue(e.target.value)} /></label>
       <select name="priority" aria-label="Priority" defaultValue={edit.priority || 'medium'}>{opts(PRIORITY)}</select>
       <select name="status" aria-label="Status" defaultValue={edit.status || 'pending'}>{opts(STATUS)}</select>
       <label>Repeat <select name="recurrence" defaultValue={edit.recurrence || 'none'}>{opts(['none', 'daily', 'weekly'])}</select></label>
       <label>Remind me (hours before, default 24) <input name="reminderHoursBefore" type="number" min="1" max="168" defaultValue={edit.reminderHoursBefore ?? ''} /></label>
       {categorySelect({ name: 'categoryId', 'aria-label': 'Category', defaultValue: edit.categoryId || '' }, 'No category')}
+      {!edit.id && <>
+        {drafts.map((d, i) => <div key={i} className="row">
+          <SubtaskFields value={d} maxDeadline={due} onChange={(v) => setDrafts(drafts.map((x, j) => j === i ? v : x))} />
+          <button type="button" className="alt" onClick={() => setDrafts(drafts.filter((_, j) => j !== i))}>Remove</button>
+        </div>)}
+        <button type="button" className="alt" disabled={drafts.length >= 50} onClick={() => setDrafts([...drafts, EMPTY_SUBTASK])}>+ Add subtask</button>
+      </>}
       <div className="row"><button disabled={busy}>Save task</button><button type="button" className="alt" onClick={() => setEdit(null)}>Cancel</button></div>
     </form>}
 
@@ -89,13 +106,7 @@ export default function Tasks() {
           <span className="tag">{cats.find((c) => c.id === t.categoryId)?.name || 'No category'}</span>
           <span className="tag">Subtasks {t.subtaskProgress.completed}/{t.subtaskProgress.total}</span>
         </div>
-        {t.subtasks.map((s) => <div key={s.id} className="row">
-          <label><input type="checkbox" checked={s.completed} disabled={busy} onChange={() => act(`/tasks/${t.id}/subtasks/${s.id}`, 'PATCH', { completed: !s.completed }, 'Subtask updated.')} /> {s.title}</label>
-          <button className="alt" onClick={() => confirm('Remove this subtask?') && act(`/tasks/${t.id}/subtasks/${s.id}`, 'DELETE', undefined, 'Subtask removed.')}>Remove</button>
-        </div>)}
-        <form className="row" onSubmit={async (e) => { e.preventDefault(); const form = e.currentTarget; if (await act(`/tasks/${t.id}/subtasks`, 'POST', { title: form.title.value }, 'Subtask added.')) form.reset(); }}>
-          <input name="title" aria-label="New subtask" placeholder="New subtask" required maxLength={200} /><button className="alt" disabled={busy}>Add</button>
-        </form>
+        <Subtasks task={t} busy={busy} act={act} />
         <div className="row">
           {t.status !== 'completed' && <button disabled={busy} onClick={() => act(`/tasks/${t.id}/complete`, 'PATCH', undefined, 'Task completed.')}>Complete</button>}
           <button className="alt" onClick={() => { setEdit(t); scrollTo(0, 0); }}>Edit</button>
