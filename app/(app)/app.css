@@ -704,3 +704,10 @@
 /* neutral buttons: no green background */
 .shell .act-menu button, .shell .act-pager button { background: transparent; border: 1px solid var(--line); color: var(--ink); }
 .shell .act-menu button:hover:not(:disabled), .shell .act-pager button:hover:not(:disabled) { background: rgb(128 128 128 / .14); filter: none; }
+
+/* Activity pager and menu buttons: transparent, no green, in every theme */
+.shell[data-theme] .act-pager button, .shell[data-theme] .act-pager button.alt,
+.shell[data-theme] .act-menu button, .shell[data-theme] .act-menu button.alt,
+.shell .act-pager button.alt, .shell .act-menu button.alt { background: transparent !important; border: 1px solid var(--line) !important; color: var(--ink) !important; }
+.shell[data-theme] .act-pager button:hover:not(:disabled), .shell[data-theme] .act-menu button:hover:not(:disabled) { background: rgb(128 128 128 / .14) !important; filter: none; }
+.shell[data-theme] .act-pager button:disabled { opacity: .45; }
