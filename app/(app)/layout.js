@@ -79,7 +79,7 @@ export default function Private({ children }) {
         <header className="bar">
           <button className="s-burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="app-sidebar" onClick={() => setOpen(!open)}>☰</button>
           <h2>{current ? current[1] : 'TradeEthiopia'}</h2>
-          <span className="bar-date">📅 {new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Addis_Ababa', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
+          <span className="bar-date">{new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Addis_Ababa', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
           <a href="/tasks?new=1" className="bar-add" onClick={(e) => { e.preventDefault(); router.push(`/tasks?new=${Date.now()}`); }}>+ New task</a>
         </header>
         <div className="content" key={path}>{children}</div>
